@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact — Archana S Portfolio</title>
+<style>
+:root{
+  --bg1:#0a0f1e;
+  --bg2:#1e1b4b;
+  --accent1:#06b6d4;
+  --accent2:#8b5cf6;
+  --accent3:#ec4899;
+  --text:#f9fafb;
+  --muted:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body {
+  background: radial-gradient(circle at top left, #0a0f1e 0%, #1e1b4b 100%);
+  color: #f9fafb;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Navbar */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 60px;position:sticky;top:0;
+  background:rgba(255,255,255,0.05);backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(0,0,0,0.4);
+  z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{
+  width:55px;height:55px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;
+  animation:float 4s ease-in-out infinite alternate;
+}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+nav{display:flex;gap:20px;}
+nav a{
+  text-decoration:none;color:var(--text);
+  font-weight:600;padding:6px 10px;border-radius:8px;
+  transition:0.3s;
+}
+nav a:hover{background:rgba(255,255,255,0.1);color:var(--accent1);}
+.cta{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#fff;padding:8px 14px;border-radius:8px;}
+
+/* Section Title */
+.section-title{text-align:center;margin-top:80px;margin-bottom:40px;}
+.section-title h1{
+  font-size:40px;color:var(--accent2);
+  display:inline-block;position:relative;
+}
+.section-title h1::after{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);
+  bottom:-6px;width:80px;height:4px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent3));
+  border-radius:4px;animation:underline 3s infinite alternate;
+}
+@keyframes underline{0%{width:60px;}100%{width:100px;}}
+
+/* Contact Info */
+.contact-info{
+  width:90%;max-width:700px;margin:0 auto 60px;
+  display:flex;flex-direction:column;gap:25px;
+}
+.contact-item{
+  background:rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:18px 25px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.4);
+  opacity:0;transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+.contact-item.active{opacity:1;transform:translateY(0);}
+.contact-item strong{color:var(--accent1);}
+.contact-item a{color:var(--accent2);text-decoration:none;transition:0.3s;}
+.contact-item a:hover{color:var(--accent3);}
+
+/* Contact Form */
+.contact-form{
+  width:90%;max-width:700px;margin:0 auto 100px;
+  background:rgba(255,255,255,0.05);
+  padding:40px 30px;
+  border-radius:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+  opacity:0;transform:translateY(60px);
+  transition:all 0.8s ease;
+}
+.contact-form.active{opacity:1;transform:translateY(0);}
+.contact-form h2{
+  text-align:center;color:var(--accent3);
+  margin-bottom:20px;
+}
+form{display:flex;flex-direction:column;gap:18px;}
+input,textarea{
+  background:rgba(255,255,255,0.1);
+  border:none;outline:none;
+  color:var(--text);
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:15px;
+  transition:0.4s;
+}
+input:focus,textarea:focus{
+  box-shadow:0 0 10px var(--accent2);
+  transform:scale(1.02);
+}
+textarea{resize:none;height:120px;}
+button{
+  background:linear-gradient(90deg,var(--accent2),var(--accent3));
+  border:none;color:#fff;font-weight:600;
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);box-shadow:0 0 15px var(--accent2);}
+
+/* Success Message */
+#successMsg{
+  text-align:center;
+  color:var(--accent1);
+  font-weight:600;
+  margin-top:20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 0.6s ease;
+}
+#successMsg.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Button pulse animation */
+@keyframes sendPulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(139,92,246,0.7);}
+  70%{transform:scale(1.05);box-shadow:0 0 0 15px rgba(139,92,246,0);}
+  100%{transform:scale(1);}
+}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0;}
+
+@media(max-width:700px){
+  header{flex-wrap:wrap;justify-content:center;}
+  nav{margin-top:10px;flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">AS</div>
+    <strong>Archana S</strong>
+  </div>
+  <nav>
+     <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="education.html">Education</a>
+      <a href="skill.html">Skills</a>
+      <a href="internship.html">Internships</a>
+      <a href="projects.html" >Project</a>
+      <a href="contacts.html" class="cta">Contact</a>
+  </nav>
+</header>
+
+<div class="section-title">
+  <h1>Get In Touch</h1>
+  <p style="color:var(--muted);margin-top:10px;">I’d love to connect — let’s create something meaningful together!</p>
+</div>
+
+<section class="contact-info">
+  <div class="contact-item"><strong>Email:</strong> <a href="mailto:archana.s@example.com">archanakumar2003kmr@gmail.com</a></div>
+  <div class="contact-item"><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/archana-s">https://www.linkedin.com/in/archana-s-673301320</a></div>
+  <div class="contact-item"><strong>GitHub:</strong> <a href="https://github.com/archana-s">https://github.com/Areeshaarchu</a></div>
+  <div class="contact-item"><strong>Location:</strong> Kanyakumari,Tamil Nadu </div>
+</section>
+
+<section class="contact-form">
+  <h2>Send Me a Message</h2>
+  <form id="messageForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit" id="sendBtn">Send Message</button>
+  </form>
+  <div id="successMsg">✅ Your message has been sent successfully!</div>
+</section>
+
+<footer>© 2025 Archana S — Let’s Connect 💌</footer>
+
+<script>
+// Reveal on scroll
+const revealItems = document.querySelectorAll('.contact-item, .contact-form');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+    }
+  });
+},{threshold:0.2});
+revealItems.forEach(i=>observer.observe(i));
+
+// Show success message on button click
+const form = document.getElementById('messageForm');
+const sendBtn = document.getElementById('sendBtn');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  sendBtn.textContent = "Sending...";
+  sendBtn.style.animation = "sendPulse 1s ease";
+  
+  setTimeout(()=>{
+    sendBtn.textContent = "Send Message";
+    successMsg.classList.add('show');
+    form.reset();
+
+    setTimeout(()=>{
+      successMsg.classList.remove('show');
+    },4000);
+  },1500);
+});
+</script>
+
+</body>
+</html>

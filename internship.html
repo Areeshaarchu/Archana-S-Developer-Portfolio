@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Internships — Archana S Portfolio</title>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --bg1:#0a0f1e;
+  --bg2:#1e1b4b;
+  --accent1:#06b6d4;
+  --accent2:#8b5cf6;
+  --accent3:#ec4899;
+  --text:#f9fafb;
+  --muted:#94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, var(--bg1) 0%, var(--bg2) 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--accent1);
+}
+
+.cta {
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* Section Layout */
+.internships-section {
+  width: 90%;
+  max-width: 900px;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.internships-section h1 {
+  text-align: center;
+  color: var(--accent2);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.internships-section h1::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -6px;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  border-radius: 4px;
+}
+
+/* Internship Cards */
+.internship {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 25px 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.internship.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.internship:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px var(--accent1);
+}
+
+.internship i {
+  font-size: 2rem;
+  color: var(--accent1);
+}
+
+.internship h3 {
+  margin-top: 10px;
+  color: var(--accent2);
+}
+
+.internship p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Certificates */
+.certificate {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 20px 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.certificate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.certificate:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px var(--accent1);
+}
+
+.certificate img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 10px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.certificate i {
+  font-size: 2rem;
+  color: var(--accent1);
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+@media (max-width:700px) {
+  header { flex-wrap: wrap; justify-content: center; }
+  nav { margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">AS</div>
+    <strong>Archana S</strong>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+      <a href="about.html" >About</a>
+      <a href="education.html">Education</a>
+      <a href="skill.html">Skills</a>
+      <a href="internship.html" class="cta">Internships</a>
+      <a href="projects.html" >Project</a>
+      <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+
+<section class="internships-section">
+  <h1>My Internships</h1>
+
+  <div class="internship">
+    <i class="fa-solid fa-laptop-code"></i>
+    <h3> <b style="color: #ec4899;"><i class="fa-solid fa-code"></i>   Web Development Intern </b> — Chools Consulting Services Pvt. Ltd, Bangalore (June 2022 – July 2022)
+</h3>
+    <p>During this internship, I focused on developing responsive and interactive web interfaces using HTML.
+I gained hands-on experience in implementing user-centric front-end designs that enhance functionality and accessibility.
+This role strengthened my understanding of component-based design and responsive layouts.
+It also taught me how to collaborate in a professional environment and follow agile workflows effectively.
+
+</p>
+  </div>
+
+  <div class="certificate">
+    <i class="fa-solid fa-award"></i>
+    <img src="images/chools2.jpg" alt="Web Development Internship Certificate">
+    <p><strong>Web Development Internship Certificate</strong> — Recognition for successfully completing a  web development internship </p>
+  </div>
+
+  <div class="internship">
+    <i class="fa-solid fa-robot"></i>
+    <h3> <b style="color: #ec4899;"> <i class="fas fa-palette" style="color: #afde05;"></i>     UI/UX Design Intern </b>— AK Info Park Pvt. Ltd, Nagercoil (June 2023 – July 2023)
+</h3>
+    <p>As a UI/UX intern, I learned to design intuitive, visually appealing user interfaces that improve the overall user journey.
+I worked on wireframes, color schemes, and interactive prototypes using design principles and user feedback.
+This experience helped me understand the importance of usability testing and user-centered design thinking.
+I also collaborated with developers to ensure smooth implementation of design concepts into functional products.
+
+</p>
+  </div>
+
+  <div class="certificate">
+    <i class="fa-solid fa-certificate"></i>
+    <img src="images/chools.jpg" alt="AI Internship Certificate">
+    <p><strong>UI/UX Internship Certificate</strong> — This certificates acknowledges by participation in a UI/UX design internship</p>
+  </div>
+
+  <div class="internship">
+    <i class="fa-solid fa-database"></i>
+    <h3><b style="color: #ec4899;"> <i class="fa-solid fa-microchip"></i>  VLSI Intern </b>— Educational CAD and Technologies, Nagercoil (June 2024 – July 2024)
+</h3>
+    <p>In this internship, I explored the fundamentals of Very Large Scale Integration (VLSI) design and digital logic concepts.
+I gained exposure to the basics of circuit simulation and hardware description languages.
+This experience deepened my understanding of how semiconductor technologies drive modern electronics.
+It also enhanced my analytical thinking, precision, and attention to technical detail in engineering design.
+</p>
+  </div>
+
+  <div class="certificate">
+    <i class="fa-solid fa-trophy"></i>
+    <img src="images/vlsi.jpg" alt="Database Internship Certificate">
+    <p><strong>VLSI Design internship Certificate</strong> — This Certificates Validates my completion of a VLSI design internship.</p>
+  </div>
+</section>
+
+<footer>© 2025 Archana S — Exploring, Learning & Innovating 🌟</footer>
+
+<script>
+// Scroll animation for internships and certificates
+const revealItems = document.querySelectorAll('.internship, .certificate');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+
+revealItems.forEach(i => observer.observe(i));
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Projects — Archana S Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg1: #0a0f1e;
+  --bg2: #111827;
+  --accent1: #06b6d4;
+  --accent2: #8b5cf6;
+  --accent3: #ec4899;
+  --text: #f9fafb;
+  --muted: #94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body {
+  background: radial-gradient(circle at top left, #0a0f1e 0%, #1e1b4b 100%);
+  color: #f9fafb;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Navbar */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 60px;
+  position:sticky;top:0;
+  background:rgba(255,255,255,0.05);backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(0,0,0,0.4);
+  z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{
+  width:55px;height:55px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;
+  animation:float 4s ease-in-out infinite alternate;
+}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+nav{display:flex;gap:20px;}
+nav a{text-decoration:none;color:var(--text);font-weight:600;
+  padding:6px 10px;border-radius:8px;transition:0.3s;}
+nav a:hover{background:rgba(255,255,255,0.1);color:var(--accent1);}
+.cta{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#fff;padding:8px 14px;border-radius:8px;}
+
+/* Title */
+.section-title{
+  text-align:center;margin-top:80px;margin-bottom:60px;
+}
+.section-title h1{
+  font-size:40px;color:var(--accent2);
+  display:inline-block;position:relative;
+}
+.section-title h1::after{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);
+  bottom:-6px;width:80px;height:4px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent3));
+  border-radius:4px;animation:underline 3s infinite alternate;
+}
+@keyframes underline{0%{width:60px;}100%{width:100px;}}
+
+/* Project Section */
+.projects{
+  width:90%;max-width:1000px;margin:auto;
+  display:flex;flex-direction:column;gap:80px;
+  padding-bottom:100px;
+}
+.project{
+  display:flex;align-items:center;gap:40px;
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;overflow:hidden;
+  padding:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.4);
+  opacity:0;transform:translateY(60px);
+  transition:all 0.8s ease;
+}
+.project.active{opacity:1;transform:translateY(0);}
+.project:nth-child(even){flex-direction:row-reverse;}
+.project:hover{transform:scale(1.02);transition:0.5s;}
+
+.project img{
+  width:45%;height:250px;object-fit:cover;border-radius:16px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.4);
+  transition:transform 0.4s ease;
+}
+.project:hover img{transform:scale(1.05);}
+.project-content{width:55%;}
+.project-content h2{color:var(--accent3);margin-bottom:10px;}
+.project-content span{color:var(--accent1);font-weight:600;}
+.project-content p{margin-top:10px;line-height:1.6;color:var(--muted);}
+
+/* Certificate Section */
+.certificates{
+  width:90%;max-width:1000px;margin:80px auto;
+  display:flex;flex-direction:column;gap:60px;
+}
+.certificate{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;padding:30px;box-shadow:0 6px 15px rgba(0,0,0,0.4);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  opacity:0;transform:translateY(50px);
+  transition:all 0.8s ease;
+}
+.certificate.active{opacity:1;transform:translateY(0);}
+.certificate img{
+  width:80%;max-width:450px;border-radius:15px;margin-bottom:20px;
+  transition:transform 0.4s ease;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+.certificate img:hover{transform:scale(1.05);}
+.certificate h3{
+  color:var(--accent2);margin-bottom:8px;font-size:22px;
+}
+.certificate p{color:var(--muted);line-height:1.6;}
+.certificate i{
+  font-size:40px;color:var(--accent1);margin-bottom:15px;
+  animation:iconFloat 4s ease-in-out infinite alternate;
+}
+@keyframes iconFloat{0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+
+/* Footer */
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0;}
+
+@media(max-width:800px){
+  .project{flex-direction:column !important;}
+  .project img,.project-content{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">AS</div>
+    <strong>Archana S</strong>
+  </div>
+  <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="education.html">Education</a>
+      <a href="skill.html">Skills</a>
+      <a href="internship.html">Internships</a>
+      <a href="projects.html" class="cta">Project</a>
+      <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+
+<!-- Project Section -->
+<div class="section-title">
+  <h1>My Projects</h1>
+  <p style="color:var(--muted);margin-top:10px;">Exploring creativity through development — one project at a time.</p>
+</div>
+
+<section class="projects">
+
+  <div class="project">
+    <img src="images/chatbot.png" alt="Chatbot Integration System">
+    <div class="project-content">
+      <h2><i class="fa-solid fa-robot"></i> Chatbot Integration System — BeyondChats</h2>
+      <span>HTML, CSS, JavaScript, Python</span>
+      <p>This project focused on building an intelligent chatbot for client websites.  
+      Designed a dynamic admin panel for managing chatbot data and training modules.  
+      Users could test their chatbot in real-time, making integration smoother and smarter.</p>
+    </div>
+  </div>
+
+  <div class="project">
+    <img src="images/portfolioimage.png" alt="Portfolio Website" >
+    <div class="project-content">
+      <h2><i class="fa-solid fa-laptop-code"></i> Personal Portfolio Website</h2>
+      <span>HTML, CSS, JavaScript</span>
+      <p>A reflection of my creative journey — combining elegant design and interactive coding.  
+      Built from scratch with responsive design, animations, and interactive transitions.</p>
+    </div>
+  </div>
+
+  <div class="project">
+    <img src="images/estate.jpg" alt="Real Estate Management System">
+    <div class="project-content">
+      <h2><i class="fa-solid fa-building"></i> Responsive Real estate website</h2>
+      <span>front-end</span>
+      <p>Developed a fully responsive and interactive website using HTML, CSS, and JavaScript.
+Focused on creating an elegant user interface with smooth animations and transitions.
+Implemented modern design principles such as flexbox, grid layouts, and mobile-first responsiveness.
+Enhanced usability and aesthetics with engaging hover effects, forms, and navigation menus.
+This project strengthened my frontend development skills and attention to user experience.</p>
+    </div>
+  </div>
+
+  <div class="project">
+    <img src="images/dashboard.png" alt="Data Analysis Dashboard">
+    <div class="project-content">
+      <h2><i class="fa-solid fa-chart-line"></i> Data Analytics And visualization Dashboard</h2>
+      <span>Python,SQL lite ,Pandas</span>
+      <p>An interactive dashboard for visualizing datasets with Python.  
+      Simplified data understanding through clear charts and interactive elements.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- Certificates Section -->
+<div class="section-title">
+  <h1>Certificates</h1>
+  <p style="color:var(--muted);margin-top:10px;">Achievements that highlight my learning and growth.</p>
+</div>
+
+<section class="certificates">
+
+  <div class="certificate">
+    <i class="fa-solid fa-award"></i>
+    <img src="images/va.jpg" alt="Web Development Certificate">
+    <h3>Antenna Design and Analysis - Value Added Course</h3>
+    <p>Completed a specialized course focused on the fundamantals of antenna design,simulation,and analysis.Gained hands-on experience
+      using modern RF design tools to study radiation patterns and antenna performance.
+      Learned practical concepts related to communication systems and electromagnetic field behaviour.
+      This course enhanced my technical foundation in electronics and wirelss communication systems.
+    </p>
+  </div>
+
+  <div class="certificate">
+    <i class="fa-solid fa-certificate"></i>
+    <img src="images/cloud.jpg" alt="Python Programming Certificate">
+    <h3>Cloud Computing - Sponserd by Honeywell</h3>
+    <p>During this learning period Explore core clound concepts including virtualization,deployment
+      models,Bucket concepts and service architectures.
+      Worked on Real world examples involving AWS and data storage solutions.
+      This experience strengthened my understanding of scalable,secure and efficient cloud based infrastructures.
+    </p>
+  </div>
+
+</section>
+
+<footer>© 2025 Archana S — Projects Portfolio 💻</footer>
+
+<script>
+// Scroll animation
+const animateOnScroll = (elements) => {
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('active'); }
+    });
+  },{threshold:0.2});
+  elements.forEach(el=>observer.observe(el));
+}
+animateOnScroll(document.querySelectorAll('.project'));
+animateOnScroll(document.querySelectorAll('.certificate'));
+</script>
+
+</body>
+</html>

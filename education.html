@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Education — Archana S Portfolio</title>
+  <style>
+    :root {
+      --bg: #060b1b;
+      --accent1: #3b82f6;
+      --accent2: #a855f7;
+      --accent3: #ec4899;
+      --text: #f9fafb;
+      --muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+  background: radial-gradient(circle at top left, #0a0f1e 0%, #1e1b4b 100%);
+  color: #f9fafb;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 55px; height: 55px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 20px; color: #fff;
+      animation: float 4s ease-in-out infinite alternate;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    @keyframes float { 0% {transform: translateY(0);} 100% {transform: translateY(-10px);} }
+    nav { display: flex; gap: 20px; }
+    nav a {
+      text-decoration: none; color: var(--text);
+      font-weight: 600; padding: 6px 10px; border-radius: 8px; transition: 0.3s;
+    }
+    nav a:hover { background: rgba(255,255,255,0.1); color: var(--accent3); }
+    .cta {
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+      color: #fff; padding: 8px 14px; border-radius: 8px;
+    }
+
+    /* Education Section */
+    .education-section {
+      padding: 80px 40px;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+    .education-section h1 {
+      font-size: 40px;
+      color: var(--accent2);
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+    .education-section h1::after {
+      content: '';
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      bottom: -6px; width: 80px; height: 4px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+      border-radius: 4px;
+      animation: underline 3s infinite alternate;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 60px auto;
+      padding-left: 30px;
+      border-left: 3px solid rgba(255,255,255,0.1);
+      animation: slideUp 1.2s ease;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: fadeSlideIn 1s ease forwards;
+    }
+    .timeline-item:nth-child(odd) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(even) { animation-delay: 0.6s; }
+
+    @keyframes fadeSlideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      box-shadow: 0 0 15px rgba(236,72,153,0.4);
+      animation: pulse 3s infinite;
+    }
+
+    .timeline-content {
+      background: rgba(255,255,255,0.05);
+      padding: 20px 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(236,72,153,0.25);
+    }
+
+    .timeline-content h3 {
+      color: var(--accent1);
+      margin-bottom: 5px;
+    }
+
+    .timeline-content h4 {
+      color: var(--accent3);
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes slideUp { from {transform:translateY(20px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+    @keyframes underline { 0% {width:60px;} 100% {width:100px;} }
+    @keyframes pulse { 0% {box-shadow:0 0 10px rgba(236,72,153,0.3);} 100% {box-shadow:0 0 20px rgba(99,102,241,0.5);} }
+
+    /* Decorative Background Animations */
+    .blob {
+      position: fixed;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, var(--accent2), transparent 70%);
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: moveBlob 20s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+    .blob:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .blob:nth-child(2) { top: 60%; right: 10%; animation-delay: 4s; }
+    .blob:nth-child(3) { bottom: 10%; left: 40%; animation-delay: 8s; }
+
+    @keyframes moveBlob {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(40px, -40px) scale(1.2); }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 80px;
+      padding: 40px 0;
+    }
+
+    @media (max-width: 700px) {
+      header { flex-wrap: wrap; justify-content: center; }
+      nav { margin-top: 10px; }
+      .timeline { padding-left: 15px; }
+      .timeline-content { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">AS</div>
+      <strong>Archana S</strong>
+    </div>
+    <nav>
+     <a href="index.html">Home</a>
+      <a href="about.html" >About</a>
+      <a href="education.html" class="cta">Education</a>
+      <a href="skill.html">Skills</a>
+      <a href="internship.html">Internships</a>
+      <a href="projects.html" >Project</a>
+      <a href="contacts.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="education-section">
+    <h1>Education Journey</h1><br><br>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>Rohini College of Engineering & Technology, Nagercoil</h3>
+          <h4>B.E Electronics and Communication Engineering (2021–2025)</h4><br><br><br>
+          <p>
+            Currently Completed my undergraduate degree with a CGPA of <strong>7.85</strong>.  
+            Here, I discovered my love for problem-solving, front-end development, and how innovation in technology can transform real-world challenges into opportunities.  
+            From coding projects to collaborating in hackathons, this phase shaped my analytical thinking and creative approach.
+          </p>
+        </div>
+      </div><br><br><br><br><br><br>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>St. Joseph’s Convent Hr. Sec. School</h3>
+          <h4>Higher Secondary Certificate (HSC) — 2020–2021</h4><br><br><br>
+          <p>
+            Scored <strong>89.1%</strong> in HSC. My interest in technology began here, where I started exploring electronics basics and computer fundamentals.  
+            This phase built a strong foundation in logical reasoning, teamwork, and academic discipline.
+          </p>
+        </div>
+      </div><br><br><br><br><br><br>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>St. Joseph’s Convent Hr. Sec. School</h3>
+          <h4>Secondary School Leaving Certificate (SSLC) — 2018–2019</h4><br><br><br>
+          <p>
+            Achieved <strong>80.5%</strong> in SSLC. This was the stage where my curiosity for science and problem-solving first took root, motivating me to pursue an engineering career.  
+            From participating in school-level science fairs to experimenting with creative ideas, I started developing a growth mindset.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Archana S — Designed with 💜 Passion & Code</footer>
+
+</body>
+</html>
